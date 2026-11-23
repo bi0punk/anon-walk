@@ -27,7 +27,7 @@ Herramienta de mejora de anonimato en Linux: instala proxychains-ng y macchanger
 - Renovación de DHCP tras cada cambio de MAC (dhclient, dhcpcd, nmcli).
 - Verificación de IP pública antes/después con y sin proxy.
 - Logging detallado con timestamps.
-- Soporte de modos de proxychains (strict/dynamic/random) y `proxy_dns`.
+- Soporte de modos de proxychains (`strict_chain`/`dynamic_chain`/`random_chain`) y `proxy_dns`.
 
 ## Arquitectura
 
@@ -96,14 +96,14 @@ sudo python app.py --interface eth0 --interval 5 \
 
 ## Configuración
 
-No requiere variables de entorno (`.env.example` vacío). Toda la configuración se pasa por argumentos CLI:
+No requiere variables de entorno (`.env.example` solo contiene comentarios de ejemplo). Toda la configuración se pasa por argumentos CLI:
 
 | Argumento | Default | Descripción |
 |---|---|---|
 | `--interface` | *(requerido)* | Interfaz de red (ej. wlan0, eth0) |
 | `--interval` | `10` | Minutos entre cambios de MAC |
 | `--proxies` | `socks5 127.0.0.1 9050` | Proxies separados por coma |
-| `--mode` | `strict_chain` | Modo proxychains (strict/dynamic/random) |
+| `--mode` | `strict_chain` | Modo proxychains (`strict_chain`/`dynamic_chain`/`random_chain`) |
 | `--proxy-dns` | off | Activar resolución DNS vía proxy |
 | `--renew-dhcp` | off | Renovar DHCP tras cada cambio de MAC |
 | `--immediate` | off | Cambiar MAC inmediatamente al iniciar |
